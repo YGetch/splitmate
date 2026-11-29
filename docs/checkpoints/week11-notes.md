@@ -91,11 +91,75 @@ erDiagram
 * Week 13 (Integrated Application), by 1 December: expense CRUD (PRG + delete confirmation), receipt uploads (multer), multi-criteria JOIN search, debt balance calculation, preference cookie, print report, CSRF/XSS/SQLi protections, responsive CSS.
 * Week 14 (Testing & Release), before the submission deadline on 14 December: full test matrix, W3C HTML/CSS validation, clean-install ZIP check, technical report (6-10 pages), slides, 3-minute demo video.
 
+
+
 ## 4. Site Map and Access Levels
 
-*To be added (Daryna): public area, authenticated member area, creator-only area.*
+The SplitMate website is divided into three access areas according to user permissions.
+
+### 4.1. Public Area (No Login Required)
+- Home Page
+- Registration Page
+- Login Page
+
+### 4.2. Authenticated Users Area (Login Required)
+- Groups List
+- Group Page (balance overview and expense filters)
+- Add Expense
+- View Expense
+- Edit Expense
+- Delete Expense
+- Printable Report
+
+### 4.3. Group Creator Only Area
+- Participants Management
+- Categories Management
+- Delete Group
+
+### 4.4. Error Pages
+- 403 Forbidden  displayed when a user attempts to access a page without the required permissions.
+- 404 Not Found  displayed when a requested page does not exist.
+
+The site map was created using diagrams.net and illustrates the website structure and access permissions for each user area.
+
+**Figure 1. SplitMate Website Sitemap.**
 
 ## 5. Wireframes
 
 *To be added (Daryna): key pages saved in `docs/wireframes/` and listed here.*
 
+The wireframes for the SplitMate application were created using diagrams.net. They represent the planned user interface and demonstrate the main functionality and layout of the application.
+
+Both desktop and mobile versions were designed to ensure that the application will be accessible and convenient to use on different screen sizes.
+
+The following key interface screens were designed:
+
+5.1. Login and Registration
+
+This wireframe illustrates the authentication interface, including the login and registration forms. It represents the public area of the application, which is accessible without authentication.
+
+5.2. Group Dashboard
+
+The Group Dashboard provides an overview of shared expenses, group members and financial balances. Both desktop and mobile layouts were prepared to demonstrate responsive design.
+
+5.3. Add Expense
+
+This screen allows authenticated users to record a new shared expense by entering its details, amount, payer and relevant information.
+
+5.4. Printable Report
+
+The Printable Report wireframe demonstrates how users will be able to view and print a summary of group expenses and financial information.
+
+Wireframe files:
+
+All exported PNG images are stored in the docs/wireframes/ directory of the GitHub repository.
+
+The wireframes will serve as the visual reference during frontend development and implementation in Week 12 and Week 13.
+
+Figure 2. Login and Registration Desktop.
+
+Figure 3. Group Dashboard Desktop and Mobile.
+
+Figure 4. Add Expense Desktop and Mobile.
+
+Figure 5. Printable Report Desktop and Mobile.
