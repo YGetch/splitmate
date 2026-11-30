@@ -126,8 +126,6 @@ The site map was created using diagrams.net and illustrates the website structur
 
 ## 5. Wireframes
 
-*To be added (Daryna): key pages saved in `docs/wireframes/` and listed here.*
-
 The wireframes for the SplitMate application were created using diagrams.net. They represent the planned user interface and demonstrate the main functionality and layout of the application.
 
 Both desktop and mobile versions were designed to ensure that the application will be accessible and convenient to use on different screen sizes.
