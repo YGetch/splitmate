@@ -117,47 +117,42 @@ The SplitMate website is divided into three access areas according to user permi
 - Delete Group
 
 ### 4.4. Error Pages
-- 403 Forbidden  displayed when a user attempts to access a page without the required permissions.
-- 404 Not Found  displayed when a requested page does not exist.
+- 403 Forbidden - displayed when a user attempts to access a page without the required permissions.
+- 404 Not Found - displayed when a requested page does not exist.
 
 The site map was created using diagrams.net and illustrates the website structure and access permissions for each user area.
 
-**Figure 1. SplitMate Website Sitemap.**
+![Figure 1. SplitMate Website Sitemap](../wireframes/01-sitemap.png)
 
 ## 5. Wireframes
 
-The wireframes for the SplitMate application were created using diagrams.net. They represent the planned user interface and demonstrate the main functionality and layout of the application.
+The wireframes for the SplitMate application were created using diagrams.net. They represent the planned user interface and demonstrate the main functionality and layout across desktop and mobile viewports. All exported images are stored in `docs/wireframes/`.
 
-Both desktop and mobile versions were designed to ensure that the application will be accessible and convenient to use on different screen sizes.
-
-The following key interface screens were designed:
-
-5.1. Login and Registration
-
+### 5.1. Login and Registration
 This wireframe illustrates the authentication interface, including the login and registration forms. It represents the public area of the application, which is accessible without authentication.
 
-5.2. Group Dashboard
+![Figure 2a. Login and Registration Desktop](../wireframes/02-auth-desktop.png)
+![Figure 2b. Login and Registration Mobile](../wireframes/03-auth-mobile.png)
 
-The Group Dashboard provides an overview of shared expenses, group members and financial balances. Both desktop and mobile layouts were prepared to demonstrate responsive design.
+### 5.2. Groups List
+The list of the user's groups with a button for creating a new group and the main navigation menu (Dashboard, My Groups, Reports, Settings, Log Out).
 
-5.3. Add Expense
+![Figure 3. Groups List Desktop](../wireframes/06-groups-desktop.png)
 
-This screen allows authenticated users to record a new shared expense by entering its details, amount, payer and relevant information.
+### 5.3. Group Dashboard
+The main screen of a group. It contains summary cards (total expenses, the user's share, the user's balance), a filter panel (amount sort, category, description, payer, participants, year, month), a table of expenses with View, Edit and Delete actions, the "Current Balances" and "Who owes whom" blocks, and a button for the printable report. The mobile version shows the same information in a single column with a "Filters" button.
 
-5.4. Printable Report
+![Figure 4a. Group Dashboard Desktop](../wireframes/04-dashboard-desktop.png)
+![Figure 4b. Group Dashboard Mobile](../wireframes/05-dashboard-mobile.png)
 
-The Printable Report wireframe demonstrates how users will be able to view and print a summary of group expenses and financial information.
+### 5.4. Add Expense
+The form for recording a new shared expense: name, amount, category, date, payer, description, an optional receipt photo, and the split between participants (checkboxes for equal split or custom shares per person). The wireframe also shows validation messages: a general message at the top of the form and messages under the fields. The mobile version is a single-column version of the same form.
 
-Wireframe files:
+![Figure 5a. Add Expense Desktop](../wireframes/07-add-expense-desktop.png)
+![Figure 5b. Add Expense Mobile](../wireframes/08-add-expense-mobile.png)
 
-All exported PNG images are stored in the docs/wireframes/ directory of the GitHub repository.
+### 5.5. Printable Report
+A summary of the group's expenses for a selected period: group name, report period, summary cards (total expenses, number of expenses, group members), the table of expenses with a total row, and a button for printing. It will use the print stylesheet (`@media print`).
 
-The wireframes will serve as the visual reference during frontend development and implementation in Week 12 and Week 13.
-
-Figure 2. Login and Registration Desktop.
-
-Figure 3. Group Dashboard Desktop and Mobile.
-
-Figure 4. Add Expense Desktop and Mobile.
-
-Figure 5. Printable Report Desktop and Mobile.
+![Figure 6a. Printable Report Desktop](../wireframes/09-report-desktop.png)
+![Figure 6b. Printable Report Mobile](../wireframes/10-report-mobile.png)
