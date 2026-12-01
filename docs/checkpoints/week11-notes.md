@@ -126,59 +126,33 @@ The site map was created using diagrams.net and illustrates the website structur
 
 ## 5. Wireframes
 
-<<<<<<< HEAD
-The wireframes for the SplitMate application were created using diagrams.net. They represent the planned user interface and demonstrate the main functionality and layout across dekstop and mobile viewports. All exported images are stored in `docs/wireframes/`.
-=======
 The wireframes for the SplitMate application were created using diagrams.net. They represent the planned user interface and demonstrate the main functionality and layout across desktop and mobile viewports. All exported images are stored in `docs/wireframes/`.
->>>>>>> e08af8fd3703f4e6e6e18665f5f2e117a95ddfbd
 
 ### 5.1. Login and Registration
 This wireframe illustrates the authentication interface, including the login and registration forms. It represents the public area of the application, which is accessible without authentication.
 
-<<<<<<< HEAD
-![Figure 2a. Login and Registration dekstop](../wireframes/02-auth-dekstop.png)
-=======
 ![Figure 2a. Login and Registration Desktop](../wireframes/02-auth-desktop.png)
->>>>>>> e08af8fd3703f4e6e6e18665f5f2e117a95ddfbd
 ![Figure 2b. Login and Registration Mobile](../wireframes/03-auth-mobile.png)
 
 ### 5.2. Groups List
 The list of the user's groups with a button for creating a new group and the main navigation menu (Dashboard, My Groups, Reports, Settings, Log Out).
 
-<<<<<<< HEAD
-![Figure 3. Groups List dekstop](../wireframes/06-groups-dekstop.png)
-=======
-![Figure 3. Groups List Desktop](../wireframes/06-groups-desktop.png)
->>>>>>> e08af8fd3703f4e6e6e18665f5f2e117a95ddfbd
+![Figure 3. Groups List desktop](../wireframes/06-groups-desktop.png)
 
 ### 5.3. Group Dashboard
 The main screen of a group. It contains summary cards (total expenses, the user's share, the user's balance), a filter panel (amount sort, category, description, payer, participants, year, month), a table of expenses with View, Edit and Delete actions, the "Current Balances" and "Who owes whom" blocks, and a button for the printable report. The mobile version shows the same information in a single column with a "Filters" button.
 
-<<<<<<< HEAD
-![Figure 4a. Group Dashboard dekstop](../wireframes/04-dashboard-dekstop.png)
+![Figure 4a. Group Dashboard Desktop](../wireframes/04-dashboard-desktop.png)
 ![Figure 4b. Group Dashboard Mobile](../wireframes/05-dashboard-mobile.png)
 
 ### 5.4. Add Expense
 The form for recording a new shared expense: name, amount, category, date, payer, description, an optional receipt photo, and the split between participants (checkboxes for equal split or custom shares per person). The wireframe also shows validation messages: a general message at the top of the form and messages under the fields. The mobile version is a simplified single-column version of the same form.
 
-![Figure 5a. Add Expense dekstop](../wireframes/07-add-expense-dekstop.png)
-=======
-![Figure 4a. Group Dashboard Desktop](../wireframes/04-dashboard-desktop.png)
-![Figure 4b. Group Dashboard Mobile](../wireframes/05-dashboard-mobile.png)
-
-### 5.4. Add Expense
-The form for recording a new shared expense: name, amount, category, date, payer, description, an optional receipt photo, and the split between participants (checkboxes for equal split or custom shares per person). The wireframe also shows validation messages: a general message at the top of the form and messages under the fields. The mobile version is a single-column version of the same form.
-
 ![Figure 5a. Add Expense Desktop](../wireframes/07-add-expense-desktop.png)
->>>>>>> e08af8fd3703f4e6e6e18665f5f2e117a95ddfbd
 ![Figure 5b. Add Expense Mobile](../wireframes/08-add-expense-mobile.png)
 
 ### 5.5. Printable Report
 A summary of the group's expenses for a selected period: group name, report period, summary cards (total expenses, number of expenses, group members), the table of expenses with a total row, and a button for printing. It will use the print stylesheet (`@media print`).
 
-<<<<<<< HEAD
-![Figure 6a. Printable Report dekstop](../wireframes/09-report-dekstop.png)
-=======
 ![Figure 6a. Printable Report Desktop](../wireframes/09-report-desktop.png)
->>>>>>> e08af8fd3703f4e6e6e18665f5f2e117a95ddfbd
 ![Figure 6b. Printable Report Mobile](../wireframes/10-report-mobile.png)
