@@ -1,0 +1,22 @@
+<%- include('../partials/header', { title: mode === 'new' ? 'New group' : 'Edit group' }) %>
+<h1><%= mode === 'new' ? 'Create group' : 'Edit group' %></h1>
+<% if (Object.keys(errors).length) { %><p class="alert" role="alert">Please fix the errors below.</p><% } %>
+<form method="post" action="<%= action %>" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label for="title">Title</label>
+  <input id="title" name="title" type="text" value="<%= values.title %>" required>
+  <% if (errors.title) { %><p class="field-error"><%= errors.title %></p><% } %>
+  <label for="description">Description (optional)</label>
+  <textarea id="description" name="description" rows="3"><%= values.description %></textarea>
+  <% if (errors.description) { %><p class="field-error"><%= errors.description %></p><% } %>
+  <label for="currency">Currency</label>
+  <select id="currency" name="currency">
+    <% currencies.forEach(function (c) { %>
+      <option value="<%= c %>" <%= values.currency === c ? 'selected' : '' %>><%= c %></option>
+    <% }) %>
+  </select>
+  <% if (errors.currency) { %><p class="field-error"><%= errors.currency %></p><% } %>
+  <button type="submit">Save</button>
+  <a class="button secondary" href="/groups">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

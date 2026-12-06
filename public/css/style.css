@@ -1,0 +1,27 @@
+:root { --bg:#fff; --text:#1d2433; --muted:#5b6475; --primary:#1a6fe0; --danger:#c0352b; --border:#d5d9e2; --card:#f5f7fb; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12151c; --text:#e8ebf2; --muted:#a3abbb; --primary:#6aa5ff; --danger:#ff7b72; --border:#2c3342; --card:#1b2029; } }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+a { color:var(--primary); }
+.site-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; padding:.75rem 1rem; border-bottom:1px solid var(--border); }
+.site-header nav { display:flex; gap:1rem; align-items:center; }
+.brand { font-weight:700; font-size:1.25rem; text-decoration:none; }
+main { max-width:56rem; margin:0 auto; padding:1rem; }
+.site-footer { text-align:center; padding:1rem; color:var(--muted); border-top:1px solid var(--border); margin-top:2rem; }
+label { display:block; margin-top:1rem; font-weight:600; }
+input, select, textarea { width:100%; max-width:28rem; padding:.55rem; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--text); font:inherit; }
+button, .button { display:inline-block; margin-top:1rem; padding:.55rem 1rem; border:0; border-radius:6px; background:var(--primary); color:#fff; font:inherit; text-decoration:none; cursor:pointer; }
+.button.secondary { background:transparent; color:var(--primary); border:1px solid var(--primary); }
+.danger { background:var(--danger); color:#fff; }
+.link-button { margin:0; padding:0; background:none; color:var(--primary); text-decoration:underline; }
+form.inline { display:inline; }
+.alert { padding:.6rem .8rem; border:1px solid var(--danger); border-radius:6px; background:rgba(192,53,43,.1); }
+.field-error { color:var(--danger); margin:.25rem 0 0; }
+.muted { color:var(--muted); }
+.cards { list-style:none; padding:0; display:grid; gap:1rem; grid-template-columns:repeat(auto-fill, minmax(16rem, 1fr)); }
+.cards li { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1rem; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; }
+th, td { text-align:left; padding:.5rem; border-bottom:1px solid var(--border); }
+th { background:var(--card); }
+:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }

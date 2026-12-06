@@ -1,0 +1,9 @@
+<%- include('partials/header', { title: 'Home' }) %>
+<h1>SplitMate</h1>
+<p>Track shared expenses for trips and shared flats, and see who owes whom.</p>
+<% if (user) { %>
+  <p><a class="button" href="/groups">Go to my groups</a></p>
+<% } else { %>
+  <p><a class="button" href="/login">Log in</a> <a class="button secondary" href="/register">Create account</a></p>
+<% } %>
+<%- include('partials/footer') %>

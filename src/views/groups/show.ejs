@@ -1,0 +1,33 @@
+<%- include('../partials/header', { title: group.title }) %>
+<h1><%= group.title %></h1>
+<p><%= group.description || '' %></p>
+<p class="muted">Currency: <%= group.currency %> &middot; Your role: <%= role %></p>
+<% if (role === 'creator') { %>
+  <p><a class="button secondary" href="/groups/<%= group.id %>/edit">Edit group</a>
+     <a class="button danger" href="/groups/<%= group.id %>/delete">Delete group</a></p>
+<% } %>
+
+<h2>Members</h2>
+<ul>
+  <% members.forEach(function (m) { %><li><%= m.name %> <span class="muted">(<%= m.role %>)</span></li><% }) %>
+</ul>
+
+<h2>Expenses</h2>
+<% if (!expenses.length) { %>
+  <p>No expenses yet.</p>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Title</th><th>Category</th><th>Paid by</th><th>Amount</th><th>Date</th></tr></thead>
+      <tbody>
+        <% expenses.forEach(function (e) { %>
+          <tr>
+            <td><%= e.title %></td><td><%= e.category %></td><td><%= e.payer %></td>
+            <td><%= (e.amount_cents / 100).toFixed(2) %> <%= group.currency %></td><td><%= e.expense_date %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

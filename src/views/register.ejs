@@ -1,0 +1,21 @@
+<%- include('partials/header', { title: 'Register' }) %>
+<h1>Create account</h1>
+<% if (Object.keys(errors).length) { %><p class="alert" role="alert">Please fix the errors below.</p><% } %>
+<form method="post" action="/register" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label for="name">Full name</label>
+  <input id="name" name="name" type="text" autocomplete="name" value="<%= values.name %>" required>
+  <% if (errors.name) { %><p class="field-error"><%= errors.name %></p><% } %>
+  <label for="email">Email address</label>
+  <input id="email" name="email" type="email" autocomplete="email" value="<%= values.email %>" required>
+  <% if (errors.email) { %><p class="field-error"><%= errors.email %></p><% } %>
+  <label for="password">Password (8-72 characters)</label>
+  <input id="password" name="password" type="password" autocomplete="new-password" required>
+  <% if (errors.password) { %><p class="field-error"><%= errors.password %></p><% } %>
+  <label for="confirm">Confirm password</label>
+  <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+  <% if (errors.confirm) { %><p class="field-error"><%= errors.confirm %></p><% } %>
+  <button type="submit">Register</button>
+</form>
+<p>Already have an account? <a href="/login">Log in</a></p>
+<%- include('partials/footer') %>

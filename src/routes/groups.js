@@ -1,0 +1,99 @@
+const express = require('express');
+const db = require('../db');
+const { requireLogin, loadMembership, requireCreator } = require('../middleware/auth');
+
+const router = express.Router();
+const CURRENCIES = ['EUR', 'USD', 'GBP'];
+
+function validate(body) {
+  const values = {
+    title: (body.title || '').trim(),
+    description: (body.description || '').trim(),
+    currency: body.currency || 'EUR',
+  };
+  const errors = {};
+  if (!values.title) errors.title = 'Title is required.';
+  else if (values.title.length > 100) errors.title = 'Title must be at most 100 characters.';
+  if (values.description.length > 500) errors.description = 'Description must be at most 500 characters.';
+  if (!CURRENCIES.includes(values.currency)) errors.currency = 'Choose a valid currency.';
+  return { values, errors };
+}
+
+// READ: list of my groups
+router.get('/groups', requireLogin, (req, res) => {
+  const groups = db.prepare(`
+    SELECT g.id, g.title, g.description, g.currency, gm.role,
+           (SELECT COUNT(*) FROM group_members WHERE group_id = g.id) AS members
+    FROM groups g JOIN group_members gm ON gm.group_id = g.id
+    WHERE gm.user_id = ?
+    ORDER BY g.created_at DESC, g.id DESC`).all(req.session.user.id);
+  res.render('groups/list', { groups });
+});
+
+// CREATE
+router.get('/groups/new', requireLogin, (req, res) => {
+  res.render('groups/form', {
+    mode: 'new', action: '/groups', errors: {},
+    values: { title: '', description: '', currency: 'EUR' }, currencies: CURRENCIES,
+  });
+});
+
+router.post('/groups', requireLogin, (req, res) => {
+  const { values, errors } = validate(req.body);
+  if (Object.keys(errors).length) {
+    return res.status(400).render('groups/form', { mode: 'new', action: '/groups', errors, values, currencies: CURRENCIES });
+  }
+  const id = db.transaction(() => {
+    const gid = db.prepare('INSERT INTO groups (title, description, currency, created_by) VALUES (?,?,?,?)')
+      .run(values.title, values.description || null, values.currency, req.session.user.id).lastInsertRowid;
+    db.prepare("INSERT INTO group_members (group_id, user_id, role) VALUES (?,?, 'creator')").run(gid, req.session.user.id);
+    const addCat = db.prepare('INSERT INTO categories (group_id, name) VALUES (?,?)');
+    ['Housing', 'Food', 'Transport'].forEach((n) => addCat.run(gid, n));
+    return gid;
+  })();
+  res.redirect('/groups/' + id); // Post/Redirect/Get
+});
+
+// READ: one group (members + expenses; Daryna extends this page with filters, balance, actions)
+router.get('/groups/:id', requireLogin, loadMembership, (req, res) => {
+  const members = db.prepare(`
+    SELECT u.name, gm.role FROM group_members gm JOIN users u ON u.id = gm.user_id
+    WHERE gm.group_id = ? ORDER BY gm.role, u.name`).all(req.group.id);
+  const expenses = db.prepare(`
+    SELECT e.id, e.title, e.amount_cents, e.expense_date, c.name AS category, u.name AS payer
+    FROM expenses e JOIN categories c ON c.id = e.category_id JOIN users u ON u.id = e.paid_by
+    WHERE e.group_id = ? ORDER BY e.expense_date DESC, e.id DESC`).all(req.group.id);
+  res.render('groups/show', { group: req.group, role: req.membership.role, members, expenses });
+});
+
+// UPDATE (creator only)
+router.get('/groups/:id/edit', requireLogin, loadMembership, requireCreator, (req, res) => {
+  res.render('groups/form', {
+    mode: 'edit', action: `/groups/${req.group.id}/edit`, errors: {}, currencies: CURRENCIES,
+    values: { title: req.group.title, description: req.group.description || '', currency: req.group.currency },
+  });
+});
+
+router.post('/groups/:id/edit', requireLogin, loadMembership, requireCreator, (req, res) => {
+  const { values, errors } = validate(req.body);
+  if (Object.keys(errors).length) {
+    return res.status(400).render('groups/form', {
+      mode: 'edit', action: `/groups/${req.group.id}/edit`, errors, values, currencies: CURRENCIES,
+    });
+  }
+  db.prepare('UPDATE groups SET title = ?, description = ?, currency = ? WHERE id = ?')
+    .run(values.title, values.description || null, values.currency, req.group.id);
+  res.redirect('/groups/' + req.group.id);
+});
+
+// DELETE (creator only, with confirmation page)
+router.get('/groups/:id/delete', requireLogin, loadMembership, requireCreator, (req, res) => {
+  res.render('groups/delete', { group: req.group });
+});
+
+router.post('/groups/:id/delete', requireLogin, loadMembership, requireCreator, (req, res) => {
+  db.prepare('DELETE FROM groups WHERE id = ?').run(req.group.id); // members, categories, expenses, shares are removed by ON DELETE CASCADE
+  res.redirect('/groups');
+});
+
+module.exports = router;

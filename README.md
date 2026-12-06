@@ -1,4 +1,4 @@
-# SplitMate - Shared Expenses \& Group Budget Tracker
+# SplitMate - Shared Expenses & Group Budget Tracker
 
 ## Purpose
 
