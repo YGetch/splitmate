@@ -13,6 +13,11 @@
 </ul>
 
 <h2>Expenses</h2>
+<p>
+  <a class="button" href="/groups/<%= group.id %>/expenses/new">
+    Add Expense
+  </a>
+</p>
 <% if (!expenses.length) { %>
   <p>No expenses yet.</p>
 <% } else { %>

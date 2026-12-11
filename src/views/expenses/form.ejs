@@ -1,0 +1,125 @@
+
+<%- include('../partials/header', { title: 'Add Expense' }) %>
+
+<h1>Add Expense</h1>
+<p class="muted">Group: <%= group.title %></p>
+
+<form method="POST" action="<%= action %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <div class="form-group">
+    <label for="title">Expense name</label>
+    <input
+      type="text"
+      id="title"
+      name="title"
+      maxlength="100"
+      value="<%= values.title %>"
+      required
+    >
+    <% if (errors.title) { %>
+      <p class="error"><%= errors.title %></p>
+    <% } %>
+  </div>
+
+  <div class="form-group">
+    <label for="amount">Amount (<%= group.currency %>)</label>
+    <input
+      type="number"
+      id="amount"
+      name="amount"
+      min="0.01"
+      step="0.01"
+      value="<%= values.amount %>"
+      required
+    >
+    <% if (errors.amount) { %>
+      <p class="error"><%= errors.amount %></p>
+    <% } %>
+  </div>
+
+  <div class="form-group">
+    <label for="expense_date">Date</label>
+    <input
+      type="date"
+      id="expense_date"
+      name="expense_date"
+      value="<%= values.expense_date %>"
+      required
+    >
+    <% if (errors.expense_date) { %>
+      <p class="error"><%= errors.expense_date %></p>
+    <% } %>
+  </div>
+
+  <div class="form-group">
+    <label for="category_id">Category</label>
+    <select id="category_id" name="category_id" required>
+      <option value="">Select category</option>
+      <% categories.forEach(function (category) { %>
+        <option
+          value="<%= category.id %>"
+          <%= String(values.category_id) === String(category.id) ? 'selected' : '' %>
+        >
+          <%= category.name %>
+        </option>
+      <% }) %>
+    </select>
+    <% if (errors.category_id) { %>
+      <p class="error"><%= errors.category_id %></p>
+    <% } %>
+  </div>
+
+  <div class="form-group">
+    <label for="paid_by">Paid by</label>
+    <select id="paid_by" name="paid_by" required>
+      <option value="">Select participant</option>
+      <% members.forEach(function (member) { %>
+        <option
+          value="<%= member.user_id %>"
+          <%= String(values.paid_by) === String(member.user_id) ? 'selected' : '' %>
+        >
+          <%= member.name %>
+        </option>
+      <% }) %>
+    </select>
+    <% if (errors.paid_by) { %>
+      <p class="error"><%= errors.paid_by %></p>
+    <% } %>
+  </div>
+
+  <fieldset class="form-group">
+    <legend>Split between</legend>
+    <% members.forEach(function (member) { %>
+      <label>
+        <input
+          type="checkbox"
+          name="participants"
+          value="<%= member.user_id %>"
+          <%= values.participants.includes(String(member.user_id)) ? 'checked' : '' %>
+        >
+        <%= member.name %>
+      </label>
+    <% }) %>
+    <% if (errors.participants) { %>
+      <p class="error"><%= errors.participants %></p>
+    <% } %>
+  </fieldset>
+
+  <div class="form-group">
+    <label for="notes">Note (optional)</label>
+    <textarea id="notes" name="notes" maxlength="500"><%= values.notes %></textarea>
+    <% if (errors.notes) { %>
+      <p class="error"><%= errors.notes %></p>
+    <% } %>
+  </div>
+
+  <% if (errors.general) { %>
+    <p class="error"><%= errors.general %></p>
+  <% } %>
+
+  <button type="submit" class="button">Save Expense</button>
+  <a class="button secondary" href="/groups/<%= group.id %>">Cancel</a>
+</form>
+
+<%- include('../partials/footer') %>
