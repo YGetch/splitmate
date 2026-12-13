@@ -8,6 +8,10 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.urlencoded({ extended: false }));
+app.use((req, res, next) => {
+  console.log('REQUEST RECEIVED:', req.method, req.originalUrl);
+  next();
+});
 app.use(express.static(path.join(__dirname, '../public')));
 app.use(session({
   secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
@@ -19,6 +23,10 @@ app.use(require('./middleware/csrf'));
 app.use((req, res, next) => {
   res.locals.user = req.session.user || null;
   next();
+  app.use((req, res, next) => {
+  console.log('INCOMING REQUEST:', req.method, req.originalUrl);
+  next();
+});
 });
 
 app.get('/', (req, res) => res.render('home'));
