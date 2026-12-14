@@ -32,6 +32,8 @@ app.use((req, res, next) => {
 app.get('/', (req, res) => res.render('home'));
 app.use(require('./routes/auth'));
 app.use(require('./routes/groups'));
+app.use(require('./routes/members'));
+app.use(require('./routes/balance'));
 app.use(require('./routes/expenses'));
 
 app.use((req, res) => res.status(404).render('error', { status: 404, message: 'Page not found.' }));

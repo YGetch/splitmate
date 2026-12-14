@@ -1,0 +1,36 @@
+<%- include('../partials/header', { title: 'Members' }) %>
+<h1>Members: <%= group.title %></h1>
+<p><a href="/groups/<%= group.id %>">&larr; Back to group</a></p>
+<% if (error) { %><p class="alert" role="alert"><%= error %></p><% } %>
+
+<h2>Add a member</h2>
+<form method="post" action="/groups/<%= group.id %>/members" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label for="email">Email of a registered user</label>
+  <input id="email" name="email" type="email" value="<%= email %>" required>
+  <button type="submit">Add member</button>
+</form>
+
+<h2>Current members</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+    <tbody>
+      <% members.forEach(function (m) { %>
+        <tr>
+          <td><%= m.name %></td><td><%= m.email %></td><td><%= m.role %></td>
+          <td>
+            <% if (m.role !== 'creator') { %>
+              <form method="post" action="/groups/<%= group.id %>/members/<%= m.id %>/delete" class="inline"
+                    onsubmit="return confirm('Remove this member from the group?');">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="danger">Remove</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>
