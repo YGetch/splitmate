@@ -1,16 +1,18 @@
+<% const currentTheme = typeof theme !== 'undefined' ? theme : 'auto'; %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="<%= currentTheme %>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %>SplitMate</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/theme.css">
 </head>
 <body>
 <header class="site-header">
   <a class="brand" href="/">SplitMate</a>
   <nav aria-label="Main">
-    <% if (user) { %>
+    <% if (typeof user !== 'undefined' && user) { %>
       <a href="/groups">My groups</a>
       <form method="post" action="/logout" class="inline">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
@@ -20,6 +22,16 @@
       <a href="/login">Log in</a>
       <a href="/register">Register</a>
     <% } %>
+    <form method="post" action="/preferences/theme" class="inline theme-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="theme" class="visually-hidden">Theme</label>
+      <select id="theme" name="theme" onchange="this.form.submit()">
+        <option value="auto" <%= currentTheme === 'auto' ? 'selected' : '' %>>Auto</option>
+        <option value="light" <%= currentTheme === 'light' ? 'selected' : '' %>>Light</option>
+        <option value="dark" <%= currentTheme === 'dark' ? 'selected' : '' %>>Dark</option>
+      </select>
+      <noscript><button type="submit">Apply</button></noscript>
+    </form>
   </nav>
 </header>
 <main>
