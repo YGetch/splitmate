@@ -8,11 +8,13 @@
 <% } %>
 
 <h2>Members</h2>
+<% if (role === 'creator') { %><p><a href="/groups/<%= group.id %>/members">Manage members</a></p><% } %>
 <ul>
   <% members.forEach(function (m) { %><li><%= m.name %> <span class="muted">(<%= m.role %>)</span></li><% }) %>
 </ul>
 
 <h2>Expenses</h2>
+<p><a href="/groups/<%= group.id %>/balance">View balances (who owes whom)</a></p>
 <p>
   <a class="button" href="/groups/<%= group.id %>/expenses/new">
     Add Expense

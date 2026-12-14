@@ -1,0 +1,34 @@
+<%- include('../partials/header', { title: 'Balances' }) %>
+<h1>Balances: <%= group.title %></h1>
+<p><a href="/groups/<%= group.id %>">&larr; Back to group</a></p>
+
+<h2>Who owes whom</h2>
+<% if (!transfers.length) { %>
+  <p>Everyone is settled up.</p>
+<% } else { %>
+  <ul>
+    <% transfers.forEach(function (t) { %>
+      <li><strong><%= t.from %></strong> pays <strong><%= t.to %></strong>
+          <%= (t.amount_cents / 100).toFixed(2) %> <%= group.currency %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<h2>Per member</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Member</th><th>Paid</th><th>Share</th><th>Balance</th></tr></thead>
+    <tbody>
+      <% members.forEach(function (m) { %>
+        <tr>
+          <td><%= m.name %></td>
+          <td><%= (m.paid_cents / 100).toFixed(2) %></td>
+          <td><%= (m.owed_cents / 100).toFixed(2) %></td>
+          <td><%= (m.net_cents / 100).toFixed(2) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<p class="muted">Amounts in <%= group.currency %>. A positive balance means the member should receive money; a negative balance means the member owes money.</p>
+<%- include('../partials/footer') %>
