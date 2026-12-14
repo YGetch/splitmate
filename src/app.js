@@ -21,7 +21,7 @@ app.use(session({
 }));
 app.use(require('./middleware/csrf'));
 app.use((req, res, next) => {
-  res.locals.user = req.session.user || null;
+  res.locals.user = res.locals.currentUser = req.session.user || null;
   next();
   app.use((req, res, next) => {
   console.log('INCOMING REQUEST:', req.method, req.originalUrl);
@@ -30,10 +30,12 @@ app.use((req, res, next) => {
 });
 
 app.get('/', (req, res) => res.render('home'));
+app.use(require('./middleware/theme'));
 app.use(require('./routes/auth'));
 app.use(require('./routes/groups'));
 app.use(require('./routes/members'));
 app.use(require('./routes/balance'));
+app.use(require('./routes/preferences'));
 app.use(require('./routes/expenses'));
 
 app.use((req, res) => res.status(404).render('error', { status: 404, message: 'Page not found.' }));
