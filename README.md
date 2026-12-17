@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # SplitMate - Shared Expenses and Group Budget Tracker
 
 SplitMate is a database-backed full-stack web application for tracking shared expenses in apartments, trips, and student groups, automatically calculating participant net balances and simplified "who owes whom" debt settlements.
@@ -19,7 +18,7 @@ SplitMate is a database-backed full-stack web application for tracking shared ex
 - **Backend:** Node.js, Express.js (modular routing, Post/Redirect/Get pattern)
 - **View Engine & Frontend:** EJS server-side templates (automatic HTML escaping against XSS), external responsive CSS3, and `@media print` stylesheet
 - **Database:** SQLite via `better-sqlite3` (`PRAGMA foreign_keys = ON`, parameterized queries, integer-cent monetary storage)
-- **Security & Utilities:** `bcrypt`, `express-session`, custom synchronizer CSRF middleware, `multer`, `cookie-parser`, `dotenv`
+- **Security & Utilities:** `bcrypt`, `express-session`, custom synchronizer CSRF middleware, `multer`
 - **Version Control:** Git and GitHub (`https://github.com/YGetch/splitmate`)
 
 ## Project Structure
@@ -34,8 +33,8 @@ splitmate/
 │   ├── routes/            # Modular Express route handlers (auth, groups, members, balance, expenses, categories, preferences)
 │   ├── services/          # Business logic (balance calculation, debt settlement algorithm)
 │   ├── views/             # EJS templates and shared layout partials (header.ejs, footer.ejs)
-│   ├── app.js             # Express application entry point
-│   └── db.js              # SQLite connection and schema/seed initializer
+│   ├── db/                # SQLite connection (index.js) and database initializer with demo data (init.js)
+│   └── app.js             # Express application entry point
 ├── tests/                 # Automated unit tests (settle.test.js)
 ├── uploads/               # Uploaded expense receipt images
 ├── .env.example           # Environment variables template
@@ -45,20 +44,18 @@ splitmate/
 
 ## Local Setup and Clean-Install Instructions
 
+Requirements: Node.js 22 or newer (developed with Node.js 26 LTS) and npm.
+
 1. **Extract or clone the repository:**
 ```bash
-git clone [https://github.com/YGetch/splitmate.git](https://github.com/YGetch/splitmate.git)
+git clone https://github.com/YGetch/splitmate.git
 cd splitmate
 ```
 2. **Install dependencies:**
 ```bash
 npm install
 ```
-3. **Configure environment variables:**
-```bash
-cp .env.example .env
-```
-*(Default settings run on `PORT=3000` with SQLite stored at `./database/splitmate.db`.)*
+3. **Environment variables (optional):** the application works without any configuration (port `3000`, database `./database/splitmate.sqlite`). `PORT`, `SESSION_SECRET` and `DATABASE_PATH` can be set in the shell; see `.env.example` for the names.
 
 4. **Initialize and seed the database:**
 ```bash
@@ -95,4 +92,3 @@ Running `npm run db:init` creates a clean database populated with a sample group
 ## AI Usage Declaration
 
 Generative AI tools (Claude and Google Gemini) were used during development as coding and documentation assistants for drafting Express.js route boilerplate, refining SQLite foreign-key constraints and the greedy debt-settlement algorithm (`src/services/settle.js`), creating test templates, and polishing documentation text. All generated code, queries, and security controls were manually reviewed, integrated, and verified through automated tests (`tests/settle.test.js`), browser DevTools inspection, and negative security testing (`docs/checkpoints/week13-security-tests.md`).
-EOF

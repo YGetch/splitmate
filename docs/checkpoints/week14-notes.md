@@ -1,4 +1,3 @@
-cat << 'EOF' > docs/checkpoints/week14-notes.md
 # Week 14 Checkpoint: Testing, Validation, and Release Preparation
 
 * **Project:** SplitMate - Shared Expenses & Group Budget Tracker
@@ -17,6 +16,5 @@ cat << 'EOF' > docs/checkpoints/week14-notes.md
 * [ ] Merge Daryna's expense CRUD, filtering, receipt upload, and print report branch into `main`.
 * [ ] Run W3C HTML Markup Validator and W3C CSS Validator on rendered pages and stylesheets, recording screenshots for the technical report.
 * [ ] Verify responsive rendering and print layout (`@media print`) across `360px`, `768px`, and `1280px` viewports in Chrome DevTools.
-* [ ] Perform clean-install verification in a fresh directory (`npm install`, `npm run db:init`, `npm start`) without pre-existing `node_modules` or `database/splitmate.db`.
+* [ ] Perform clean-install verification in a fresh directory (`npm install`, `npm run db:init`, `npm start`) without pre-existing `node_modules` or `database/splitmate.sqlite`.
 * [ ] Re-run `npm run db:init` to reset demo data (`Alex`, `Maria`, `John`), finalize the 6-10 page technical report PDF, presentation slides, and <= 3-minute demo video, and package the final ZIP archive for VLE submission.
-EOF
