@@ -1,0 +1,189 @@
+<%- include('../partials/header', { title: 'Group Expense Report' }) %>
+
+<div class="page-header no-print">
+  <h1>Group Expense Report</h1>
+
+  <div class="form-actions">
+    <a href="/groups/<%= group.id %>" class="button secondary">
+      Back to group
+    </a>
+
+    <button type="button" class="button" onclick="window.print()">
+      Print Report
+    </button>
+  </div>
+</div>
+
+<section class="card report-header">
+  <h1><%= group.title %></h1>
+  <p><strong>Expense Report</strong></p>
+
+  <% if (group.description) { %>
+    <p><%= group.description %></p>
+  <% } %>
+
+  <p>
+    <strong>Currency:</strong>
+    <%= group.currency %>
+  </p>
+
+  <p>
+    <strong>Report generated:</strong>
+    <%= new Date().toLocaleDateString() %>
+  </p>
+</section>
+
+<section class="card">
+  <h2>General Statistics</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Total expenses</th>
+          <th>Number of expenses</th>
+          <th>Average expense</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>
+            <strong>
+              <%= (stats.total_cents / 100).toFixed(2) %>
+              <%= group.currency %>
+            </strong>
+          </td>
+
+          <td><%= stats.expense_count %></td>
+
+          <td>
+            <%= (stats.average_cents / 100).toFixed(2) %>
+            <%= group.currency %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Expenses</h2>
+
+  <% if (expenses.length === 0) { %>
+    <p>No expenses have been added to this group yet.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Paid by</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% expenses.forEach(function (expense) { %>
+            <tr>
+              <td><%= expense.expense_date %></td>
+              <td><%= expense.title %></td>
+              <td><%= expense.category %></td>
+              <td><%= expense.payer %></td>
+              <td>
+                <%= (expense.amount_cents / 100).toFixed(2) %>
+                <%= group.currency %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<section class="card">
+  <h2>Average per Category</h2>
+
+  <% if (categoryStats.length === 0) { %>
+    <p>No categories found.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Number of expenses</th>
+            <th>Total amount</th>
+            <th>Average amount</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% categoryStats.forEach(function (category) { %>
+            <tr>
+              <td><%= category.name %></td>
+              <td><%= category.expense_count %></td>
+              <td>
+                <%= (category.total_cents / 100).toFixed(2) %>
+                <%= group.currency %>
+              </td>
+              <td>
+                <%= (category.average_cents / 100).toFixed(2) %>
+                <%= group.currency %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<style>
+  .report-header {
+    text-align: center;
+  }
+
+  @media print {
+    .no-print,
+    header,
+    nav,
+    footer {
+      display: none !important;
+    }
+
+    body {
+      background: white !important;
+      color: black !important;
+      font-size: 12px;
+    }
+
+    .card {
+      box-shadow: none !important;
+      border: 1px solid #ccc !important;
+      break-inside: avoid;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border: 1px solid #999 !important;
+      padding: 8px;
+    }
+
+    h1,
+    h2 {
+      color: black !important;
+    }
+  }
+</style>
+
+<%- include('../partials/footer') %>

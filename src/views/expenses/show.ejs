@@ -1,0 +1,107 @@
+<%- include('../partials/header', { title: expense.title }) %>
+
+<div class="page-header">
+  <h1><%= expense.title %></h1>
+
+  <a href="/groups/<%= group.id %>" class="button secondary">
+    Back to group
+  </a>
+</div>
+
+<section class="card">
+  <h2>Expense details</h2>
+
+  <p>
+    <strong>Amount:</strong>
+    <%= (expense.amount_cents / 100).toFixed(2) %>
+    <%= group.currency %>
+  </p>
+
+  <p>
+    <strong>Category:</strong>
+    <%= expense.category %>
+  </p>
+
+  <p>
+    <strong>Paid by:</strong>
+    <%= expense.payer %>
+  </p>
+
+  <p>
+    <strong>Date:</strong>
+    <%= expense.expense_date %>
+  </p>
+
+  <% if (expense.notes) { %>
+    <p>
+      <strong>Notes:</strong>
+      <%= expense.notes %>
+    </p>
+  <% } %>
+
+  <% if (expense.receipt_path) { %>
+    <div class="form-group">
+      <h3>Receipt photo</h3>
+
+      <img
+        src="/groups/<%= group.id %>/expenses/<%= expense.id %>/receipt"
+        alt="Receipt for <%= expense.title %>"
+        style="max-width: 100%; max-height: 500px; height: auto; border-radius: 8px;"
+      >
+    </div>
+  <% } %>
+
+  <div class="form-actions">
+    <a
+      href="/groups/<%= group.id %>/expenses/<%= expense.id %>/edit"
+      class="button"
+    >
+      Edit expense
+    </a>
+
+    <form
+      method="POST"
+      action="/groups/<%= group.id %>/expenses/<%= expense.id %>/delete"
+      onsubmit="return confirm('Are you sure you want to delete this expense?');"
+    >
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <button type="submit" class="button danger">
+        Delete expense
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Expense shares</h2>
+
+  <% if (shares.length === 0) { %>
+    <p>No participants found.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Participant</th>
+            <th>Share</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% shares.forEach(function (share) { %>
+            <tr>
+              <td><%= share.name %></td>
+              <td>
+                <%= (share.share_cents / 100).toFixed(2) %>
+                <%= group.currency %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>
