@@ -7,7 +7,7 @@ const validateCsrf = require('../middleware/csrf').validateToken;
 
 const router = express.Router();
 
-console.log('EXPENSES ROUTES FILE LOADED');
+
 
 // Convert money to integer cents.
 function toCents(value) {
@@ -60,6 +60,110 @@ function renderForm(req, res, values, errors, status = 200, options = {}) {
     submitLabel: options.submitLabel || 'Save Expense',
     csrfToken: res.locals.csrfToken,
   });
+}
+
+  // Handle receipt uploads and return validation errors with HTTP 400 instead of 500.
+function handleReceiptUpload(mode) {
+  return (req, res, next) => {
+    upload.single('receipt')(req, res, (err) => {
+      if (!err) return next();
+
+      const isUploadValidationError =
+        err.name === 'MulterError' ||
+        err.message === 'Only JPG, PNG and WebP files are allowed.';
+
+      if (!isUploadValidationError) {
+        return next(err);
+      }
+
+      const message =
+        err.code === 'LIMIT_FILE_SIZE'
+          ? 'Receipt file must be 5 MB or smaller.'
+          : err.message || 'Invalid receipt file.';
+
+      const body = req.body || {};
+
+      if (mode === 'edit') {
+        const expenseId = Number(req.params.expenseId);
+
+        if (!Number.isSafeInteger(expenseId) || expenseId <= 0) {
+          return res.status(404).render('error', {
+            status: 404,
+            message: 'Expense not found.',
+          });
+        }
+
+        const expense = db.prepare(`
+          SELECT *
+          FROM expenses
+          WHERE id = ? AND group_id = ?
+        `).get(expenseId, req.group.id);
+
+        if (!expense) {
+          return res.status(404).render('error', {
+            status: 404,
+            message: 'Expense not found.',
+          });
+        }
+
+        const shares = db.prepare(`
+          SELECT user_id
+          FROM expense_shares
+          WHERE expense_id = ?
+        `).all(expenseId);
+
+        const values = {
+          title: body.title !== undefined ? String(body.title).trim() : expense.title,
+          amount: body.amount !== undefined
+            ? String(body.amount).trim()
+            : (expense.amount_cents / 100).toFixed(2),
+          expense_date: body.expense_date !== undefined
+            ? String(body.expense_date).trim()
+            : expense.expense_date,
+          category_id: body.category_id !== undefined
+            ? String(body.category_id).trim()
+            : String(expense.category_id),
+          paid_by: body.paid_by !== undefined
+            ? String(body.paid_by).trim()
+            : String(expense.paid_by),
+          participants: body.participants !== undefined
+            ? (Array.isArray(body.participants)
+              ? body.participants.map(String)
+              : [String(body.participants)])
+            : shares.map((share) => String(share.user_id)),
+          notes: body.notes !== undefined
+            ? String(body.notes).trim()
+            : (expense.notes || ''),
+          receipt_path: expense.receipt_path || '',
+        };
+
+        return renderForm(req, res, values, { receipt: message }, 400, {
+          action: `/groups/${req.group.id}/expenses/${expenseId}/edit`,
+          formTitle: 'Edit Expense',
+          submitLabel: 'Save Changes',
+        });
+      }
+
+      const values = {
+        title: String(body.title || '').trim(),
+        amount: String(body.amount || '').trim(),
+        expense_date:
+          String(body.expense_date || '').trim() ||
+          new Date().toISOString().slice(0, 10),
+        category_id: String(body.category_id || '').trim(),
+        paid_by: String(body.paid_by || '').trim(),
+        participants: Array.isArray(body.participants)
+          ? body.participants.map(String)
+          : body.participants
+            ? [String(body.participants)]
+            : [],
+        notes: String(body.notes || '').trim(),
+        receipt_path: '',
+      };
+
+      return renderForm(req, res, values, { receipt: message }, 400);
+    });
+  };
 }
 
 // GET: show the new expense form.
@@ -227,7 +331,7 @@ router.post(
   '/groups/:id/expenses/:expenseId/edit',
   requireLogin,
   loadMembership,
-  upload.single('receipt'),
+  handleReceiptUpload('edit'),
   validateCsrf,
   (req, res) => {
     const expenseId = Number(req.params.expenseId);
@@ -429,7 +533,7 @@ router.post(
   '/groups/:id/expenses',
   requireLogin,
   loadMembership,
-  upload.single('receipt'),
+  handleReceiptUpload('create'),
   validateCsrf,
   (req, res) => {
     const { members, categories } = getFormData(req.group.id);
@@ -439,6 +543,7 @@ router.post(
     );
 
     const values = {
+      receipt_path: '',
       title: (req.body.title || '').trim(),
       amount: (req.body.amount || '').trim(),
       expense_date: (req.body.expense_date || '').trim(),
@@ -563,9 +668,6 @@ router.post(
   }
 );
 
-console.log(
-  'REGISTERED EXPENSE ROUTES:',
-  router.stack.map((layer) => layer.route && layer.route.path)
-);
+
 
 module.exports = router;

@@ -121,6 +121,9 @@
       type="file"
       id="receipt"
       name="receipt"
+      <% if (errors.receipt) { %>
+        <p class="error"><%= errors.receipt %></p>
+      <% } %>
       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
     >
     <p class="muted">Allowed formats: JPG, PNG and WebP. Maximum size: 5 MB.</p>
