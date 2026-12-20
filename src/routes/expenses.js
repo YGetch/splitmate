@@ -81,6 +81,60 @@ router.get(
   }
 );
 
+// GET: show details of one expense.
+router.get(
+  '/groups/:id/expenses/:expenseId',
+  requireLogin,
+  loadMembership,
+  (req, res) => {
+    const expenseId = Number(req.params.expenseId);
+
+    if (!Number.isSafeInteger(expenseId) || expenseId <= 0) {
+      return res.status(404).render('error', {
+        status: 404,
+        message: 'Expense not found.',
+      });
+    }
+
+    // Find an expense belonging to this group.
+    const expense = db.prepare(`
+      SELECT
+        e.*,
+        c.name AS category,
+        u.name AS payer
+      FROM expenses e
+      JOIN categories c ON c.id = e.category_id
+      JOIN users u ON u.id = e.paid_by
+      WHERE e.id = ? AND e.group_id = ?
+    `).get(expenseId, req.group.id);
+
+    if (!expense) {
+      return res.status(404).render('error', {
+        status: 404,
+        message: 'Expense not found.',
+      });
+    }
+
+    // Get participants and their shares.
+    const shares = db.prepare(`
+      SELECT
+        u.id AS user_id,
+        u.name,
+        es.share_cents
+      FROM expense_shares es
+      JOIN users u ON u.id = es.user_id
+      WHERE es.expense_id = ?
+      ORDER BY u.name
+    `).all(expenseId);
+
+    res.render('expenses/show', {
+      group: req.group,
+      expense,
+      shares,
+    });
+  }
+);
+
 // POST: validate and create an expense.
 router.post(
   '/groups/:id/expenses',

@@ -1,40 +1,174 @@
+
 <%- include('../partials/header', { title: group.title }) %>
+
 <h1><%= group.title %></h1>
 <p><%= group.description || '' %></p>
-<p class="muted">Currency: <%= group.currency %> &middot; Your role: <%= role %></p>
+<p class="muted">
+  Currency: <%= group.currency %> &middot; Your role: <%= role %>
+</p>
+
 <% if (role === 'creator') { %>
-  <p><a class="button secondary" href="/groups/<%= group.id %>/edit">Edit group</a>
-     <a class="button danger" href="/groups/<%= group.id %>/delete">Delete group</a></p>
+  <p>
+    <a class="button secondary" href="/groups/<%= group.id %>/edit">Edit group</a>
+    <a class="button" href="/groups/<%= group.id %>/categories">Manage Categories</a>
+    <a class="button danger" href="/groups/<%= group.id %>/delete">Delete group</a>
+  </p>
 <% } %>
 
 <h2>Members</h2>
-<% if (role === 'creator') { %><p><a href="/groups/<%= group.id %>/members">Manage members</a></p><% } %>
+
+<% if (role === 'creator') { %>
+  <p>
+    <a href="/groups/<%= group.id %>/members">Manage members</a>
+  </p>
+<% } %>
+
 <ul>
-  <% members.forEach(function (m) { %><li><%= m.name %> <span class="muted">(<%= m.role %>)</span></li><% }) %>
+  <% members.forEach(function (m) { %>
+    <li>
+      <%= m.name %>
+      <span class="muted">(<%= m.role %>)</span>
+    </li>
+  <% }) %>
 </ul>
 
 <h2>Expenses</h2>
-<p><a href="/groups/<%= group.id %>/balance">View balances (who owes whom)</a></p>
+
+<section class="card">
+  <h3>Group Statistics</h3>
+
+  <p>
+    <strong>Total expenses:</strong>
+    <%= stats.expense_count %>
+  </p>
+
+  <p>
+    <strong>Total amount:</strong>
+    <%= (stats.total_cents / 100).toFixed(2) %>
+    <%= group.currency %>
+  </p>
+
+  <p>
+    <strong>Average expense:</strong>
+    <%= (stats.average_cents / 100).toFixed(2) %>
+    <%= group.currency %>
+  </p>
+
+  <h3>Expenses by Category</h3>
+
+  <% if (categoryStats.length === 0) { %>
+    <p>No categories available.</p>
+  <% } else { %>
+    <ul>
+      <% categoryStats.forEach(function (item) { %>
+        <li>
+          <strong><%= item.name %></strong>:
+          <%= (item.total_cents / 100).toFixed(2) %>
+          <%= group.currency %>
+          (<%= item.expense_count %> expenses)
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+
+<form method="GET" action="/groups/<%= group.id %>" class="card">
+  <h3>Filter Expenses</h3>
+
+  <label for="categoryId">Category</label>
+  <select name="categoryId" id="categoryId">
+    <option value="">All categories</option>
+    <% categories.forEach(function (c) { %>
+      <option value="<%= c.id %>" <%= String(filters.categoryId) === String(c.id) ? 'selected' : '' %>>
+        <%= c.name %>
+      </option>
+    <% }) %>
+  </select>
+
+  <label for="payerId">Paid by</label>
+  <select name="payerId" id="payerId">
+    <option value="">Everyone</option>
+    <% members.forEach(function (m) { %>
+      <option value="<%= m.id %>" <%= String(filters.payerId) === String(m.id) ? 'selected' : '' %>>
+        <%= m.name %>
+      </option>
+    <% }) %>
+  </select>
+
+  <label for="dateFrom">Date from</label>
+  <input
+    type="date"
+    name="dateFrom"
+    id="dateFrom"
+    value="<%= filters.dateFrom %>"
+  >
+
+  <label for="dateTo">Date to</label>
+  <input
+    type="date"
+    name="dateTo"
+    id="dateTo"
+    value="<%= filters.dateTo %>"
+  >
+
+  <button type="submit">Apply filters</button>
+  <a href="/groups/<%= group.id %>" class="button secondary">Reset</a>
+</form>
+
+<p>
+  <a href="/groups/<%= group.id %>/balance">
+    View balances (who owes whom)
+  </a>
+</p>
+
 <p>
   <a class="button" href="/groups/<%= group.id %>/expenses/new">
     Add Expense
   </a>
 </p>
+
 <% if (!expenses.length) { %>
-  <p>No expenses yet.</p>
+  <p>No expenses found.</p>
 <% } else { %>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Title</th><th>Category</th><th>Paid by</th><th>Amount</th><th>Date</th></tr></thead>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Paid by</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
       <tbody>
         <% expenses.forEach(function (e) { %>
           <tr>
-            <td><%= e.title %></td><td><%= e.category %></td><td><%= e.payer %></td>
-            <td><%= (e.amount_cents / 100).toFixed(2) %> <%= group.currency %></td><td><%= e.expense_date %></td>
+            <td>
+              <a href="/groups/<%= group.id %>/expenses/<%= e.id %>">
+                <%= e.title %>
+              </a>
+            </td>
+            <td><%= e.category %></td>
+            <td><%= e.payer %></td>
+            <td>
+              <%= (e.amount_cents / 100).toFixed(2) %>
+              <%= group.currency %>
+            </td>
+            <td><%= e.expense_date %></td>
+            <td>
+              <a href="/groups/<%= group.id %>/expenses/<%= e.id %>">
+                View
+              </a>
+            </td>
           </tr>
         <% }) %>
       </tbody>
     </table>
   </div>
 <% } %>
+
 <%- include('../partials/footer') %>
+

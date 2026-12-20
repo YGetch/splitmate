@@ -1,0 +1,73 @@
+<%- include('../partials/header', { title: expense.title }) %>
+
+<div class="page-header">
+  <h1><%= expense.title %></h1>
+  <a href="/groups/<%= group.id %>" class="button secondary">
+    Back to group
+  </a>
+</div>
+
+<section class="card">
+  <h2>Expense details</h2>
+
+  <p>
+    <strong>Amount:</strong>
+    <%= (expense.amount_cents / 100).toFixed(2) %>
+    <%= group.currency %>
+  </p>
+
+  <p>
+    <strong>Category:</strong>
+    <%= expense.category %>
+  </p>
+
+  <p>
+    <strong>Paid by:</strong>
+    <%= expense.payer %>
+  </p>
+
+  <p>
+    <strong>Date:</strong>
+    <%= expense.expense_date %>
+  </p>
+
+  <% if (expense.notes) { %>
+    <p>
+      <strong>Notes:</strong>
+      <%= expense.notes %>
+    </p>
+  <% } %>
+</section>
+
+<section class="card">
+  <h2>Expense shares</h2>
+
+  <% if (shares.length === 0) { %>
+    <p>No participants found.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Participant</th>
+            <th>Share</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% shares.forEach(function (share) { %>
+            <tr>
+              <td><%= share.name %></td>
+              <td>
+                <%= (share.share_cents / 100).toFixed(2) %>
+                <%= group.currency %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>
