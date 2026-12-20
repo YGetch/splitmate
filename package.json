@@ -21,6 +21,7 @@
     "better-sqlite3": "^13.2.0",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
-    "express-session": "^1.19.0"
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0"
   }
 }

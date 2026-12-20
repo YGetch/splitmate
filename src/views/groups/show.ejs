@@ -1,10 +1,15 @@
-
 <%- include('../partials/header', { title: group.title }) %>
 
 <h1><%= group.title %></h1>
 <p><%= group.description || '' %></p>
 <p class="muted">
   Currency: <%= group.currency %> &middot; Your role: <%= role %>
+</p>
+
+<p>
+  <a class="button secondary" href="/groups/<%= group.id %>/report">
+    Printable Report
+  </a>
 </p>
 
 <% if (role === 'creator') { %>
@@ -171,4 +176,5 @@
 <% } %>
 
 <%- include('../partials/footer') %>
+
 

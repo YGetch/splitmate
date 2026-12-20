@@ -203,7 +203,117 @@ res.render('groups/show', {
   categoryStats
 });
 });
+// PRINTABLE REPORT
+router.get(
+  '/groups/:id/report',
+  requireLogin,
+  loadMembership,
+  (req, res) => {
 
+    // All expenses in the group
+    const expenses = db.prepare(`
+      SELECT
+        e.id,
+        e.title,
+        e.amount_cents,
+        e.expense_date,
+        c.name AS category,
+        u.name AS payer
+      FROM expenses e
+      JOIN categories c ON c.id = e.category_id
+      JOIN users u ON u.id = e.paid_by
+      WHERE e.group_id = ?
+      ORDER BY e.expense_date DESC, e.id DESC
+    `).all(req.group.id);
+
+    // General statistics
+    const stats = db.prepare(`
+      SELECT
+        COUNT(*) AS expense_count,
+        COALESCE(SUM(amount_cents), 0) AS total_cents,
+        COALESCE(AVG(amount_cents), 0) AS average_cents
+      FROM expenses
+      WHERE group_id = ?
+    `).get(req.group.id);
+
+    // Statistics by category
+    const categoryStats = db.prepare(`
+      SELECT
+        c.name,
+        COUNT(e.id) AS expense_count,
+        COALESCE(SUM(e.amount_cents), 0) AS total_cents,
+        COALESCE(AVG(e.amount_cents), 0) AS average_cents
+      FROM categories c
+      LEFT JOIN expenses e
+        ON e.category_id = c.id
+        AND e.group_id = c.group_id
+      WHERE c.group_id = ?
+      GROUP BY c.id, c.name
+      ORDER BY total_cents DESC
+    `).all(req.group.id);
+
+    res.render('groups/report', {
+      group: req.group,
+      expenses,
+      stats,
+      categoryStats
+    });
+  }
+);
+// PRINTABLE REPORT
+router.get(
+  '/groups/:id/report',
+  requireLogin,
+  loadMembership,
+  (req, res) => {
+
+    const expenses = db.prepare(`
+      SELECT
+        e.id,
+        e.title,
+        e.amount_cents,
+        e.expense_date,
+        c.name AS category,
+        u.name AS payer
+      FROM expenses e
+      JOIN categories c ON c.id = e.category_id
+      JOIN users u ON u.id = e.paid_by
+      WHERE e.group_id = ?
+      ORDER BY e.expense_date DESC, e.id DESC
+    `).all(req.group.id);
+
+    const stats = db.prepare(`
+      SELECT
+        COUNT(*) AS expense_count,
+        COALESCE(SUM(amount_cents), 0) AS total_cents,
+        COALESCE(AVG(amount_cents), 0) AS average_cents
+      FROM expenses
+      WHERE group_id = ?
+    `).get(req.group.id);
+
+    const categoryStats = db.prepare(`
+      SELECT
+        c.name,
+        COUNT(e.id) AS expense_count,
+        COALESCE(SUM(e.amount_cents), 0) AS total_cents,
+        COALESCE(AVG(e.amount_cents), 0) AS average_cents
+      FROM categories c
+      LEFT JOIN expenses e
+        ON e.category_id = c.id
+        AND e.group_id = c.group_id
+      WHERE c.group_id = ?
+      GROUP BY c.id, c.name
+      ORDER BY total_cents DESC
+    `).all(req.group.id);
+
+    res.render('groups/report', {
+      group: req.group,
+      expenses,
+      stats,
+      categoryStats
+    });
+  }
+);
 // CATEGORY MANAGEMENT (creator only)
 
 // READ: show categories
