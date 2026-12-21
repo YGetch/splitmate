@@ -1,4 +1,3 @@
-cat << 'EOF' > docs/ai-usage.md
 # AI Usage Declaration
 
 During the development of SplitMate, generative AI tools (Claude, Gemini) were used as coding and documentation assistants under human review and verification:
@@ -8,4 +7,3 @@ During the development of SplitMate, generative AI tools (Claude, Gemini) were u
 - **Testing & Documentation:** Assistance drafting unit tests (`tests/settle.test.js`), negative security test scenarios (`docs/checkpoints/week13-security-tests.md`), and checkpoint notes.
 
 All generated code and queries were manually integrated, tested locally against SQLite, and verified by the team.
-EOF
