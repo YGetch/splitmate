@@ -23,6 +23,6 @@
 
 ## 2. Integrated Functionality (Daryna Nevska)
 
-* **Expense CRUD & Receipt Uploads:** Full Create, Read, Update, and Delete workflows for expenses using Post/Redirect/Get (PRG), delete confirmation, equal/custom share splitting, and optional receipt image uploads (`multer` with MIME-type and size checks).
+* **Expense CRUD & Receipt Uploads:** Full Create, Read, Update, and Delete workflows for expenses using Post/Redirect/Get (PRG), delete confirmation, equal cent-accurate share splitting, and optional receipt image uploads (`multer` with MIME-type and size checks).
 * **Category Management & Multi-Criteria Filtering:** Creator-only category management and multi-criteria search/filtering across joined tables (`expenses`, `categories`, `users`, `expense_shares`) by category, payer, participant, keyword, year, month, and amount sorting.
 * **Reporting & Responsive Styling:** Category expenditure aggregation, print-friendly group summary report (`@media print`), and responsive CSS layouts for `360px`, `768px`, and `1280px` viewports.
